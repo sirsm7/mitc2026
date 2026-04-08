@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Penghantaran Tugasan MITC 2026</title>
+    <!-- Tailwind CSS (CDN for prototype without Node.js build step) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Minimal custom base override */
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-blue-600 p-6 text-white text-center">
+            <h1 class="text-2xl font-bold">Portal Muat Naik Tugasan</h1>
+            <p class="text-blue-100 text-sm mt-1">Makecode Hex File (MITC 2026)</p>
+        </div>
+
+        <!-- Main Form -->
+        <div class="p-6 md:p-8">
+            <form id="submissionForm" class="space-y-6">
+                
+                <!-- School Selection -->
+                <div>
+                    <label for="sekolah" class="block text-sm font-semibold text-gray-700">Pilih Sekolah</label>
+                    <select id="sekolah" name="sekolah" disabled required
+                        class="mt-1 block w-full pl-3 pr-10 py-2.5 text-base border border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-lg bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed transition-colors">
+                        <option value="" disabled selected>Memuatkan senarai sekolah...</option>
+                    </select>
+                </div>
+
+                <!-- Student Selection -->
+                <div>
+                    <label for="namaPeserta" class="block text-sm font-semibold text-gray-700">Nama Peserta</label>
+                    <select id="namaPeserta" name="namaPeserta" disabled required
+                        class="mt-1 block w-full pl-3 pr-10 py-2.5 text-base border border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-lg bg-gray-50 disabled:opacity-60 disabled:cursor-not-allowed transition-colors">
+                        <option value="" disabled selected>Sila pilih sekolah terlebih dahulu</option>
+                    </select>
+                </div>
+
+                <!-- Task Selection -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Pilih Tugasan</label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <label class="relative flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 focus-within:ring-2 focus-within:ring-blue-500">
+                            <input type="radio" name="taskName" value="Tugasan 1" required class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-3 text-sm font-medium text-gray-900">Tugasan 1</span>
+                        </label>
+                        <label class="relative flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 focus-within:ring-2 focus-within:ring-blue-500">
+                            <input type="radio" name="taskName" value="Tugasan 2" required class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-3 text-sm font-medium text-gray-900">Tugasan 2</span>
+                        </label>
+                        <label class="relative flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 focus-within:ring-2 focus-within:ring-blue-500">
+                            <input type="radio" name="taskName" value="Tugasan 3" required class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-3 text-sm font-medium text-gray-900">Tugasan 3</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- File Upload -->
+                <div>
+                    <label for="fileHex" class="block text-sm font-semibold text-gray-700">Fail Tugasan (.hex)</label>
+                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500 transition-colors bg-gray-50">
+                        <div class="space-y-1 text-center">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <div class="flex text-sm text-gray-600 justify-center">
+                                <label for="fileHex" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500">
+                                    <span>Muat Naik Fail</span>
+                                    <input id="fileHex" name="fileHex" type="file" accept=".hex" class="sr-only" required>
+                                </label>
+                            </div>
+                            <p class="text-xs text-gray-500" id="fileNameDisplay">Hanya fail berekstensi .hex dibenarkan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Message Container -->
+                <div id="statusContainer" class="hidden rounded-md p-4 text-sm font-medium">
+                    <span id="statusMessage"></span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" disabled
+                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all">
+                    <!-- Spinner Icon (Hidden by default) -->
+                    <svg id="submitSpinner" class="hidden animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span id="submitText">Hantar Tugasan</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modular Script Imports (Strict SoC) -->
+    <script src="./src/api/client.js"></script>
+    <script src="./src/ui/app.js"></script>
+</body>
+</html>
